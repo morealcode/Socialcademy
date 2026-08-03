@@ -62,7 +62,7 @@ fastlane/screenshots/**/*.png
 fastlane/test_output
 
 # Remove .DS_Store
-.DS_Store
+**/.DS_Store
 
 # Firebase configuration
 GoogleService-Info.plist
