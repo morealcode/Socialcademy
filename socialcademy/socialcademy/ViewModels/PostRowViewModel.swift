@@ -1,0 +1,54 @@
+//
+//  PostRowViewModel.swift
+//  socialcademy
+//
+//  Created by morealcode on 05/08/2026.
+//
+
+import Foundation
+import Observation
+
+@Observable
+@dynamicMemberLookup
+class PostRowViewModel {
+    typealias Action = () async throws -> Void
+
+    var post: Post
+    var error: Error?
+
+    subscript<T>(dynamicMember keyPath: KeyPath<Post, T>) -> T {
+        post[keyPath: keyPath]
+    }
+
+    private let deleteAction: Action
+    private let favoriteAction: Action
+
+    init(
+        post: Post,
+        deleteAction: @escaping Action,
+        favoriteAction: @escaping Action
+    ) {
+        self.post = post
+        self.deleteAction = deleteAction
+        self.favoriteAction = favoriteAction
+    }
+
+    func deletePost() {
+        withErrorHandlingTask(perform: deleteAction)
+    }
+
+    func favoritePost() {
+        withErrorHandlingTask(perform: favoriteAction)
+    }
+
+    private func withErrorHandlingTask(perform action: @escaping Action) {
+        Task {
+            do {
+                try await action()
+            } catch {
+                print("[PostRowViewModel] Error: \(error)")
+                self.error = error
+            }
+        }
+    }
+}

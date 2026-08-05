@@ -8,36 +8,34 @@
 import SwiftUI
 
 struct PostRow: View {
-    typealias Action = () async throws -> Void
+    @Bindable var viewModel: PostRowViewModel
 
     @State private var showDeleteAlert = false
-    @State private var error: Error?
 
-    let post: Post
-    let deleteAction: Action
-    let favoriteAction: Action
-
-    var body: some View {
+    var body: some View {        
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(post.authorName)
+                Text(viewModel.authorName)
                     .font(.subheadline)
                     .fontWeight(.medium)
                 Spacer()
                 Text(
-                    post.timestamp.formatted(date: .abbreviated, time: .omitted)
+                    viewModel.timestamp.formatted(
+                        date: .abbreviated,
+                        time: .omitted
+                    )
                 )
                 .font(.caption)
             }
             .foregroundStyle(.gray)
-            Text(post.title)
+            Text(viewModel.title)
                 .font(.title3)
                 .fontWeight(.semibold)
-            Text(post.content)
+            Text(viewModel.content)
             HStack {
                 FavoriteButton(
-                    isFavorite: post.isFavorite,
-                    action: favoritePost
+                    isFavorite: viewModel.isFavorite,
+                    action: viewModel.favoritePost
                 )
                 Spacer()
                 Button(
@@ -58,33 +56,11 @@ struct PostRow: View {
             isPresented: $showDeleteAlert
         ) {
             Button("Cancel", role: .cancel) {}
-            Button("Delete", role: .destructive, action: deletePost)
+            Button("Delete", role: .destructive, action: viewModel.deletePost)
         } message: {
             Text("Are you sure you want to delete this post?")
         }
-        .alert("Cannot Delete Post", error: $error)
-    }
-
-    private func deletePost() {
-        Task {
-            do {
-                try await deleteAction()
-            } catch {
-                print("[PostRow] Cannot delete post: \(error)")
-                self.error = error
-            }
-        }
-    }
-
-    private func favoritePost() {
-        Task {
-            do {
-                try await favoriteAction()
-            } catch {
-                print("[PostRow] Cannot favorite post: \(error)")
-                self.error = error
-            }
-        }
+        .alert("Cannot Delete Post", error: $viewModel.error)
     }
 }
 
@@ -106,7 +82,15 @@ struct FavoriteButton: View {
 }
 
 #Preview("PostRow") {
-    PostRow(post: Post.testPost, deleteAction: {}, favoriteAction: {})
+    List {
+        PostRow(
+            viewModel: PostRowViewModel(
+                post: Post.testPost,
+                deleteAction: {},
+                favoriteAction: {}
+            )
+        )
+    }
 }
 
 #Preview("FavoriteButton") {

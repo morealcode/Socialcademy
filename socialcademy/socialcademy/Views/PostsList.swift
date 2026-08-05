@@ -53,11 +53,7 @@ struct PostsList: View {
                     List(posts) { post in
                         if searchText.isEmpty || post.contains(searchText) {
                             PostRow(
-                                post: post,
-                                deleteAction: viewModel.makeDeleteAction(
-                                    for: post
-                                ),
-                                favoriteAction: viewModel.makeFavoriteAction(
+                                viewModel: viewModel.makePostRowViewModel(
                                     for: post
                                 )
                             )
