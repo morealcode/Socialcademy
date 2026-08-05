@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6E067D2330233FDF00D67209 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 6E067D2230233FDF00D67209 /* FirebaseAuth */; };
 		6EA7DC553020D85A00B1FFC1 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 6EA7DC543020D85A00B1FFC1 /* FirebaseAnalytics */; };
 		6EA7DC573020D85A00B1FFC1 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 6EA7DC563020D85A00B1FFC1 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
@@ -29,6 +30,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6EA7DC553020D85A00B1FFC1 /* FirebaseAnalytics in Frameworks */,
+				6E067D2330233FDF00D67209 /* FirebaseAuth in Frameworks */,
 				6EA7DC573020D85A00B1FFC1 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -36,10 +38,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6E067D2130233FDF00D67209 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		6EA7DC3C3020D5E600B1FFC1 = {
 			isa = PBXGroup;
 			children = (
 				6EA7DC473020D5E600B1FFC1 /* socialcademy */,
+				6E067D2130233FDF00D67209 /* Frameworks */,
 				6EA7DC463020D5E600B1FFC1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -74,6 +84,7 @@
 			packageProductDependencies = (
 				6EA7DC543020D85A00B1FFC1 /* FirebaseAnalytics */,
 				6EA7DC563020D85A00B1FFC1 /* FirebaseFirestore */,
+				6E067D2230233FDF00D67209 /* FirebaseAuth */,
 			);
 			productName = socialcademy;
 			productReference = 6EA7DC453020D5E600B1FFC1 /* socialcademy.app */;
@@ -359,6 +370,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		6E067D2230233FDF00D67209 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6EA7DC533020D85A00B1FFC1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
 		6EA7DC543020D85A00B1FFC1 /* FirebaseAnalytics */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 6EA7DC533020D85A00B1FFC1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
