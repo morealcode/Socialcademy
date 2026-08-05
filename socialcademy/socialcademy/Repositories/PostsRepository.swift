@@ -12,6 +12,8 @@ protocol PostsRepositoryProtocol {
     func fetchPosts() async throws -> [Post]
     func create(_ post: Post) async throws
     func delete(_ post: Post) async throws
+    func favorite(_ post: Post) async throws
+    func unfavorite(_ post: Post) async throws
 }
 
 #if DEBUG
@@ -23,8 +25,9 @@ protocol PostsRepositoryProtocol {
         }
 
         func create(_ post: Post) async throws {}
-
         func delete(_ post: Post) async throws {}
+        func favorite(_ post: Post) async throws {}
+        func unfavorite(_ post: Post) async throws {}
     }
 #endif
 
@@ -50,6 +53,16 @@ struct PostsRepository: PostsRepositoryProtocol {
     func delete(_ post: Post) async throws {
         let document = postsReference.document(post.id.uuidString)
         try await document.delete()
+    }
+
+    func favorite(_ post: Post) async throws {
+        let document = postsReference.document(post.id.uuidString)
+        try await document.setData(["isFavorite": true], merge: true)
+    }
+
+    func unfavorite(_ post: Post) async throws {
+        let document = postsReference.document(post.id.uuidString)
+        try await document.setData(["isFavorite": false], merge: true)
     }
 }
 

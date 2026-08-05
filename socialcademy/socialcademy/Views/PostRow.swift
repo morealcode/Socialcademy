@@ -8,13 +8,14 @@
 import SwiftUI
 
 struct PostRow: View {
-    typealias DeleteAction = () async throws -> Void
+    typealias Action = () async throws -> Void
 
     @State private var showDeleteAlert = false
     @State private var error: Error?
 
     let post: Post
-    let deleteAction: DeleteAction
+    let deleteAction: Action
+    let favoriteAction: Action
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -34,6 +35,10 @@ struct PostRow: View {
                 .fontWeight(.semibold)
             Text(post.content)
             HStack {
+                FavoriteButton(
+                    isFavorite: post.isFavorite,
+                    action: favoritePost
+                )
                 Spacer()
                 Button(
                     role: .destructive,
@@ -70,8 +75,47 @@ struct PostRow: View {
             }
         }
     }
+
+    private func favoritePost() {
+        Task {
+            do {
+                try await favoriteAction()
+            } catch {
+                print("[PostRow] Cannot favorite post: \(error)")
+                self.error = error
+            }
+        }
+    }
 }
 
-#Preview {
-    PostRow(post: Post.testPost, deleteAction: {})
+struct FavoriteButton: View {
+    let isFavorite: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            if isFavorite {
+                Label("Remove from Favorites", systemImage: "heart.fill")
+            } else {
+                Label("Add to Favorites", systemImage: "heart")
+            }
+        }
+        .foregroundStyle(isFavorite ? .red : .gray)
+        .animation(.default, value: isFavorite)
+    }
+}
+
+#Preview("PostRow") {
+    PostRow(post: Post.testPost, deleteAction: {}, favoriteAction: {})
+}
+
+#Preview("FavoriteButton") {
+    @Previewable @State var isFavorite: Bool = true
+
+    FavoriteButton(
+        isFavorite: isFavorite,
+        action: {
+            isFavorite.toggle()
+        }
+    )
 }

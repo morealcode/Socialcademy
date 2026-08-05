@@ -56,6 +56,9 @@ struct PostsList: View {
                                 post: post,
                                 deleteAction: viewModel.makeDeleteAction(
                                     for: post
+                                ),
+                                favoriteAction: viewModel.makeFavoriteAction(
+                                    for: post
                                 )
                             )
                         }
