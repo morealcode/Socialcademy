@@ -17,7 +17,7 @@ struct socialcademyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            PostsList()
+            MainTabView()
         }
     }
 }

@@ -10,18 +10,38 @@ import Observation
 
 @Observable
 class PostsViewModel {
-    private let postsRepository: PostsRepositoryProtocol
+
+    enum Filter {
+        case all, favorites
+    }
+
     var posts: Loadable<[Post]> = .loading
 
-    init(postsRepository: PostsRepositoryProtocol = PostsRepository()) {
+    private let filter: Filter
+    private let postsRepository: PostsRepositoryProtocol
+
+    init(
+        filter: Filter = .all,
+        postsRepository: PostsRepositoryProtocol = PostsRepository()
+    ) {
+        self.filter = filter
         self.postsRepository = postsRepository
+    }
+
+    var title: String {
+        switch filter {
+        case .all:
+            return "Posts"
+        case .favorites:
+            return "Favorites"
+        }
     }
 
     func fetchPosts() {
         Task {
             do {
                 posts = .loaded(
-                    try await postsRepository.fetchPosts()
+                    try await postsRepository.fetchPosts(matching: filter)
                 )
             } catch {
                 print("[PostsViewModel] Cannot fetch posts: \(error)")
@@ -55,5 +75,18 @@ class PostsViewModel {
                 self?.posts.value?[i].isFavorite = newValue
             }
         )
+    }
+}
+
+extension PostsRepositoryProtocol {
+    fileprivate func fetchPosts(matching filter: PostsViewModel.Filter)
+        async throws -> [Post]
+    {
+        switch filter {
+        case .all:
+            return try await fetchAllPosts()
+        case .favorites:
+            return try await fetchFavoritePosts()
+        }
     }
 }
